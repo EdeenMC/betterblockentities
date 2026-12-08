@@ -304,7 +304,7 @@ public class BBEBlockRenderer  {
 
         /* emit base canvas */
         emitter.setRenderType(rt);
-        emitter.setColor(bannerBlockEntity.getBaseColor().getTextureDiffuseColor());
+        emitter.setColor(BannerRenderer.DYED_PATTERN_COLOR.pick(bannerBlockEntity.getBaseColor()));
         emitter.setFlag(BBEEmitter.NO_QUAD_SPLITTING);
 
         emitter.emit(SECONDARY_MODEL_PARTS, isFaceCulled, emitter::buffer);
@@ -315,7 +315,7 @@ public class BBEBlockRenderer  {
             DyeColor layerColor = layer.color();
 
             emitter.setSprite(sprite);
-            emitter.setColor(layerColor.getTextureDiffuseColor());
+            emitter.setColor(BannerRenderer.DYED_PATTERN_COLOR.pick(layerColor));
             emitter.emit(SECONDARY_MODEL_PARTS, isFaceCulled, emitter::buffer);
         }
 
