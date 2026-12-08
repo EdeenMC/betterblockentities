@@ -16,6 +16,9 @@ import net.minecraft.client.renderer.culling.Frustum;
 /* java/misc */
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -31,7 +34,7 @@ public class GlobalScope {
     /* logger */
     public static final Logger LOGGER = LoggerFactory.getLogger("BBE-Logger");
     public static DebugEntryCategory DEBUG_CATEGORY = new DebugEntryCategory(Component.literal("BBE"), 10F);
-    public static Identifier DEBUG_ID = Identifier.fromNamespaceAndPath("bbe", "debug");
+    public static final ResourceKey<DebugScreenEntry> DEBUG_KEY = ResourceKey.create(ClientRegistries.DEBUG_SCREEN_ENTRY, Identifier.fromNamespaceAndPath("bbe", "debug"));
 
     /* config */
     public static final BBEConfig CONFIG = new BBEConfig();

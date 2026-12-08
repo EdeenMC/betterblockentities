@@ -26,21 +26,21 @@ Optimize and customize block entity rendering with a more modern approach.
 [[dependencies.betterblockentities]]
 modId = "minecraft"
 type = "required"
-versionRange = "26.2"
+versionRange = "26.4"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.betterblockentities]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.1.2.10-beta,)"
+versionRange = "[26.4.0.0-beta,)"
 ordering = "NONE"
 side = "CLIENT"
 
 [[dependencies.betterblockentities]]
 modId = "sodium"
 type = "required"
-versionRange = "[0.9.3-beta.3,)"
+versionRange = "[0.9.4,)"
 ordering = "NONE"
 side = "CLIENT"
 
