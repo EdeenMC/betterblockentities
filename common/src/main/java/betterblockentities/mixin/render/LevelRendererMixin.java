@@ -5,12 +5,14 @@ import betterblockentities.client.gui.config.BBEConfig;
 import betterblockentities.client.render.immediate.blockentity.extentions.BlockEntityExt;
 import betterblockentities.client.render.immediate.blockentity.extentions.BlockEntityRenderStateExt;
 import betterblockentities.client.render.immediate.blockentity.misc.RenderingMode;
+import betterblockentities.client.render.immediate.overlay.OverlayNodeCollection;
 import betterblockentities.client.render.immediate.overlay.OverlayRenderer;
 
 /* minecraft */
 import betterblockentities.platform.GlobalScope;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.SubmitNodeStorage;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -23,7 +25,9 @@ import net.minecraft.world.phys.Vec3;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 /* mixin */
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -33,6 +37,8 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LevelRenderer.class)
 public class LevelRendererMixin {
+    @Shadow @Final private SubmitNodeStorage submitNodeStorage;
+
     @Inject(at = @At("HEAD"), method = "render")
     private void bbe$captureFrustum(CallbackInfo ci, @Local(argsOnly = true) CameraRenderState cameraRenderState) {
         GlobalScope.frustum = cameraRenderState.cullFrustum;
@@ -88,5 +94,14 @@ public class LevelRendererMixin {
     private void bbe$clearRenderStates(CallbackInfo ci) {
         GlobalScope.altBlockEntityRenderStates.clear();
         GlobalScope.altRenderDispatcher.clearStateRendererPairs();
+
+        /*
+         * FeatureRenderDispatcherMixin adds our overlay collections to this storage for the current frame only,
+         * but vanilla keeps the storage between frames, so we remove them once the frame is drawn. if left in,
+         * any renderer(vanilla or modded) using the same orders would later hit our collections.
+         * models submitted there would(possibly) not be drawn, crumbling overlays submitted there would crash,
+         * and new collections would keep piling up every frame
+         */
+        this.submitNodeStorage.getSubmitsPerOrder().values().removeIf(collection -> collection instanceof OverlayNodeCollection);
     }
 }
