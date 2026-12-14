@@ -9,8 +9,6 @@ import betterblockentities.client.render.immediate.overlay.OverlayRenderer;
 
 /* minecraft */
 import betterblockentities.platform.GlobalScope;
-import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.renderer.LevelRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
@@ -22,7 +20,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.phys.Vec3;
 
 /* mojang */
-import com.mojang.blaze3d.resource.GraphicsResourceAllocator;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 /* mixin */
@@ -31,16 +28,13 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-/* java/misc */
-import org.joml.Matrix4fc;
-import org.joml.Vector4f;
 
 @Mixin(LevelRenderer.class)
 public class LevelRendererMixin {
     @Inject(at = @At("HEAD"), method = "render")
-    private void bbe$captureFrustum(GraphicsResourceAllocator resourceAllocator, boolean renderOutline, CameraRenderState cameraRenderState, GpuBufferSlice terrainFog, Vector4f fogColor, boolean shouldRenderSky, boolean consistentDepthRequired, CallbackInfo ci) {
+    private void bbe$captureFrustum(CallbackInfo ci, @Local(argsOnly = true) CameraRenderState cameraRenderState) {
         GlobalScope.frustum = cameraRenderState.cullFrustum;
         GlobalScope.altRenderDispatcher.prepare(cameraRenderState.pos);
     }
