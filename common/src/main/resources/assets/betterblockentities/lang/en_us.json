@@ -66,6 +66,7 @@
 
   "bbe.config.storage.main.misc.sign_text_distance" : "Sign Text Render Distance",
   "bbe.config.storage.main.misc.sign_text_distance.tooltip" : "Decides at what distance(blocks) to start rendering sign text at",
+  "bbe.config.storage.main.misc.sign_text_distance.value" : "%s blocks",
 
   "bbe.config.storage.main.misc.sign_text_culling" : "Sign Text Culling",
   "bbe.config.storage.main.misc.sign_text_culling.tooltip" : "Skips rendering sign text on the side that isn't visible. Used to toggle sign text backface culling ON or OFF",
@@ -84,5 +85,6 @@
   "bbe.config.storage.main.misc.shademode.type.vanilla" : "Vanilla",
 
   "bbe.config.storage.main.misc.banner_pose" : "Banner Pose",
-  "bbe.config.storage.main.misc.banner_pose.tooltip" : "Rotates the banner canvas/flag to a preset position"
+  "bbe.config.storage.main.misc.banner_pose.tooltip" : "Rotates the banner canvas/flag to a preset position",
+  "bbe.config.storage.main.misc.banner_pose.value" : "%s deg"
 }
