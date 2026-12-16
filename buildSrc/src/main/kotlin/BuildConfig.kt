@@ -2,7 +2,7 @@ import org.gradle.api.Project
 
 object BuildConfig {
     //loom version for unobfuscated
-    const val LOOM_VERSION: String = "1.15-SNAPSHOT"
+    const val LOOM_VERSION: String = "1.19.7"
 
     //neoforge gradle plugin
     const val MODDEV_GRADLE_VERSION: String = "2.0.147"
