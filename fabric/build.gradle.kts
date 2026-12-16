@@ -105,7 +105,7 @@ tasks {
     named<Jar>("jar") {
         archiveBaseName.set(base.archivesName)
         archiveVersion.set(project.version.toString())
-        archiveClassifier.set("mod")
+        archiveClassifier.set("")
         destinationDirectory.set(modOutputDir)
 
         from(mainSourceSet.map { it.output })
