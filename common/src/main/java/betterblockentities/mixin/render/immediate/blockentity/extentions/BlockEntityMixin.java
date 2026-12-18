@@ -18,6 +18,7 @@ public abstract class BlockEntityMixin implements BlockEntityExt {
     @Unique private boolean hasSpecialManager = false;
     @Unique private byte bbeKind = 0;
     @Unique private boolean supportedBlockEntity = false;
+    @Unique private boolean beingBroken = false;
 
     @Override public boolean bbe$isSupportedBlockEntity() { return supportedBlockEntity; }
     @Override public void bbe$setSupportedBlockEntity(boolean bl) {this.supportedBlockEntity = bl; }
@@ -33,4 +34,7 @@ public abstract class BlockEntityMixin implements BlockEntityExt {
 
     @Override public byte bbe$getOptKind() { return bbeKind; }
     @Override public void bbe$setOptKind(byte k) { bbeKind = k; }
+
+    @Override public boolean bbe$isBeingBroken() { return beingBroken; }
+    @Override public void bbe$setBeingBroken(boolean bl) { beingBroken = bl; }
 }
