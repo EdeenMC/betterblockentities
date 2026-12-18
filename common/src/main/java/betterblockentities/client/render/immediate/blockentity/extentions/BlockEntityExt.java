@@ -18,4 +18,7 @@ public interface BlockEntityExt {
 
     byte bbe$getOptKind();
     void bbe$setOptKind(byte k);
+
+    boolean bbe$isBeingBroken();
+    void bbe$setBeingBroken(boolean bl);
 }

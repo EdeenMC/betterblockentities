@@ -45,11 +45,14 @@ public abstract class SodiumWorldRendererMixin {
      */
     @Overwrite
     private void extractBlockEntity(BlockEntity blockEntity, PoseStack poseStack, Camera camera, float tickDelta, Long2ObjectMap<SortedSet<BlockDestructionProgress>> progression, LevelRenderState levelRenderState, boolean globalBlockEntity) {
-        final BlockPos blockPos = blockEntity.getBlockPos();
-        final SortedSet<BlockDestructionProgress> sortedSet = progression.get(blockPos.asLong());
+        final BlockEntityExt ext = (BlockEntityExt)blockEntity;
+
+        /* only block entities flagged as being broken (see ClientLevelMixin) need to look themselves up */
+        final SortedSet<BlockDestructionProgress> sortedSet = ext.bbe$isBeingBroken() ? progression.get(blockEntity.getBlockPos().asLong()) : null;
 
         ModelFeatureRenderer.CrumblingOverlay crumblingOverlay;
         if (sortedSet != null && !sortedSet.isEmpty()) {
+            final BlockPos blockPos = blockEntity.getBlockPos();
             poseStack.pushPose();
             poseStack.translate(
                     (double) blockPos.getX() - camera.position().x,
@@ -74,7 +77,6 @@ public abstract class SodiumWorldRendererMixin {
         }
 
         /* manage this block entity if optimizations for it is turned on */
-        BlockEntityExt ext = (BlockEntityExt)blockEntity;
         if (this.bbe$shouldManage(ext, crumblingOverlay)) {
             if (ext.bbe$hasSpecialManager()) {
                 BlockEntityRenderState managedState =
