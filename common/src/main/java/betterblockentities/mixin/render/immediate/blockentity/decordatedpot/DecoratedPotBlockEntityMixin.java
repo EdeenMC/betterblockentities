@@ -35,6 +35,13 @@ public class DecoratedPotBlockEntityMixin {
     @Inject(method = "triggerEvent", at = @At(value = "RETURN", shift = At.Shift.BEFORE, ordinal = 0))
     private void onBlockEvent(int i, int j, CallbackInfoReturnable<Boolean> cir) {
         DecoratedPotBlockEntity decoratedPotBlockEntity = (DecoratedPotBlockEntity)(Object)this;
+
+        /*
+         * block events also run on the integrated server, so skip those. our managers are only meant for the
+         * client's block entities, and ManagerTasks isn't thread safe
+         */
+        if (decoratedPotBlockEntity.getLevel() == null || !decoratedPotBlockEntity.getLevel().isClientSide()) return;
+
         BlockEntityExt ext = (BlockEntityExt)(Object)decoratedPotBlockEntity;
 
         if (ext.supportedBlockEntity() && decoratedPotBlockEntity.lastWobbleStyle != null) {

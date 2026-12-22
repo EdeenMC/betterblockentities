@@ -36,6 +36,12 @@ public abstract class ShulkerBoxBlockEntityMixin {
 
     @Inject(method = "tick", at = @At("TAIL"))
     private static void onTick(Level level, BlockPos blockPos, BlockState blockState, ShulkerBoxBlockEntity shulkerBoxBlockEntity, CallbackInfo ci) {
+        /*
+         * shulker boxes also tick on the integrated server, so skip those. our managers are only meant for the
+         * client's block entities, and ManagerTasks isn't thread safe
+         */
+        if (!level.isClientSide()) return;
+
         ShulkerBoxBlockEntityMixin self = (ShulkerBoxBlockEntityMixin)(Object)shulkerBoxBlockEntity;
         BlockEntityExt ext = (BlockEntityExt)(Object)shulkerBoxBlockEntity;
 
