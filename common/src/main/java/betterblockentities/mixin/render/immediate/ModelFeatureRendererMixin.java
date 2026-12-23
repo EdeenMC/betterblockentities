@@ -1,6 +1,7 @@
 package betterblockentities.mixin.render.immediate;
 
 /* local */
+import betterblockentities.client.render.immediate.overlay.OverlayDrawPhase;
 import betterblockentities.client.render.immediate.overlay.OverlayRenderer;
 
 /* minecraft */
@@ -62,6 +63,6 @@ public class ModelFeatureRendererMixin {
 
     @Inject(method = "renderSolid", at = @At("TAIL"))
     public void bbe$addRenderers(SubmitNodeCollection submitNodeCollection, MultiBufferSource.BufferSource bufferSource, OutlineBufferSource outlineBufferSource, MultiBufferSource.BufferSource crumblingBufferSource, CallbackInfo ci) {
-        OverlayRenderer.renderCrumblingOverlays(crumblingBufferSource, this.poseStack);
+        OverlayRenderer.renderCrumblingOverlays(crumblingBufferSource, this.poseStack, OverlayDrawPhase.BEFORE_TRANSLUCENT_TERRAIN);
     }
 }

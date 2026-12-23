@@ -2,6 +2,7 @@ package betterblockentities.client.render.immediate.blockentity.renderers;
 
 /* local */
 import betterblockentities.client.gui.config.ConfigCache;
+import betterblockentities.client.render.immediate.overlay.OverlayDrawPhase;
 import betterblockentities.client.render.immediate.overlay.OverlayRenderer;
 import betterblockentities.client.render.immediate.blockentity.extentions.BlockEntityRenderStateExt;
 
@@ -156,7 +157,7 @@ public class BBEBannerRenderer implements BlockEntityRenderer<BannerBlockEntity,
         float rotClamped = Math.clamp(rot, -4.05f, -0.45f);
         flagModel.root().getChild("flag").xRot = (float)Math.toRadians(rotClamped);
 
-        boolean managed2 = OverlayRenderer.manageCrumblingOverlay(stateExt.bbe$getBlockEntity(), poseStack, flagModel, null, lightCoords, overlayCoords, outlineColor, breakProgress);
+        boolean managed2 = OverlayRenderer.manageCrumblingOverlay(stateExt.bbe$getBlockEntity(), poseStack, flagModel, null, lightCoords, overlayCoords, outlineColor, breakProgress, OverlayDrawPhase.AFTER_TRANSLUCENT_TERRAIN);
         if (!managed2) {
             collector.submitModel(flagModel, phase, poseStack, lightCoords, overlayCoords, -1, sprite, sprites, outlineColor, breakProgress);
         }

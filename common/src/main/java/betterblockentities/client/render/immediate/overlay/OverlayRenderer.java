@@ -22,28 +22,32 @@ public final class OverlayRenderer {
     private OverlayRenderer() { }
 
     public static <S> boolean manageCrumblingOverlay(BlockEntity blockEntity, PoseStack poseStack, Model<? super S> model, S state, int light, int overlayCoords, int tint, ModelFeatureRenderer.CrumblingOverlay crumblingOverlay) {
+        return manageCrumblingOverlay(blockEntity, poseStack, model, state, light, overlayCoords, tint, crumblingOverlay, OverlayDrawPhase.BEFORE_TRANSLUCENT_TERRAIN);
+    }
+
+    public static <S> boolean manageCrumblingOverlay(BlockEntity blockEntity, PoseStack poseStack, Model<? super S> model, S state, int light, int overlayCoords, int tint, ModelFeatureRenderer.CrumblingOverlay crumblingOverlay, OverlayDrawPhase phase) {
         if (crumblingOverlay == null)
             return false;
 
         BlockEntityExt blockEntityExt = (BlockEntityExt)blockEntity;
         if (blockEntityExt.bbe$getRenderingMode() == RenderingMode.TERRAIN && blockEntityExt.bbe$isTerrainMeshReady()) {
-            OverlayNodeCollection.submitCrumblingOverlay(poseStack, model, state, light, overlayCoords, tint, crumblingOverlay);
+            OverlayNodeCollection.submitCrumblingOverlay(poseStack, model, state, light, overlayCoords, tint, crumblingOverlay, phase);
             return true;
         }
         return false;
     }
 
     public static <S> void submitCrumblingOverlay(PoseStack poseStack, Model<? super S> model, S state, int light, int overlayCoords, int tint, ModelFeatureRenderer.CrumblingOverlay crumblingOverlay) {
-        OverlayNodeCollection.submitCrumblingOverlay(poseStack, model, state, light, overlayCoords, tint, crumblingOverlay);
+        OverlayNodeCollection.submitCrumblingOverlay(poseStack, model, state, light, overlayCoords, tint, crumblingOverlay, OverlayDrawPhase.BEFORE_TRANSLUCENT_TERRAIN);
     }
 
-    public static void renderCrumblingOverlays(MultiBufferSource.BufferSource crumblingBufferSource, PoseStack poseStack) {
-        for (OverlayNodeCollection.OverlaySubmit<?> submit : OverlayNodeCollection.getSubmits()) {
+    public static void renderCrumblingOverlays(MultiBufferSource.BufferSource crumblingBufferSource, PoseStack poseStack, OverlayDrawPhase phase) {
+        for (OverlayNodeCollection.OverlaySubmit<?> submit : OverlayNodeCollection.getSubmits(phase)) {
             renderSubmit(crumblingBufferSource, poseStack, submit);
         }
 
         /* clear submits right after we pushed to the buffer (don't wait until end frame) */
-        OverlayNodeCollection.clearSubmits();
+        OverlayNodeCollection.clearSubmits(phase);
     }
 
     private static <S> void renderSubmit(MultiBufferSource.BufferSource crumblingBufferSource, PoseStack poseStack, OverlayNodeCollection.OverlaySubmit<S> submit) {

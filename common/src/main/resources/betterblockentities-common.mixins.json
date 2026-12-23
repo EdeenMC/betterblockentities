@@ -17,6 +17,7 @@
     "core.MinecraftMixin",
     "model.item.ChestSpecialRendererMixin",
     "model.item.ClientItemInfoLoaderMixin",
+    "render.FeatureRenderDispatcherMixin",
     "render.LevelRendererMixin",
     "render.immediate.ModelFeatureRendererMixin",
     "render.immediate.blockentity.BannerBlockEntityMixin",
