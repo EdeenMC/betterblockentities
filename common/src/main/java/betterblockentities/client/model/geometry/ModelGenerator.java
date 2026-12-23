@@ -119,7 +119,17 @@ public class ModelGenerator {
         flag.xRot = (float)Math.toRadians(rotClamped);
         flag.y = -32.0F;
 
+        GlobalScope.bannerPhase = calculateBannerPhase(flag.xRot);
+
         GeometryRegistry.cacheGeometry(layer, root, GeometryRegistry.PlaceHolderSpriteIdentifiers.BANNER, stack);
+    }
+
+    //reverse mojang formula, we need this for overlay rendering
+    private static float calculateBannerPhase(float xRot) {
+        float cosValue = ((xRot / (float) Math.PI) + 0.0125f) / 0.01f;
+        cosValue = Math.clamp(cosValue, -1.0f, 1.0f);
+
+        return (float) (Math.acos(cosValue) / (Math.PI * 2.0));
     }
 
     private static void setupSigns(ModelLayerLocation layer, ModelPart root, PoseStack stack) {

@@ -12,6 +12,7 @@
     "render.immediate.blockentity.BlockEntityRenderDispatcherMixin",
     "render.immediate.blockentity.VertexMultiConsumerDoubleAccessor",
     "render.immediate.blockentity.banner.BannerBlockEntityMixin",
+    "render.immediate.blockentity.banner.BannerRendererMixin",
     "render.immediate.blockentity.bed.BedBlockEntityMixin",
     "render.immediate.blockentity.bell.BellBlockEntityMixin",
     "render.immediate.blockentity.campfire.CampfireBlockEntityMixin",

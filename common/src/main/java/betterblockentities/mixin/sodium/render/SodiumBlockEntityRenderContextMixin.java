@@ -5,6 +5,7 @@ import betterblockentities.client.gui.config.BBEConfig;
 import betterblockentities.client.render.immediate.blockentity.extentions.BlockEntityExt;
 import betterblockentities.client.render.immediate.blockentity.manager.SpecialBlockEntityManager;
 import betterblockentities.client.render.immediate.blockentity.misc.CrumblingRenderContext;
+import betterblockentities.client.render.immediate.overlay.OverlayRenderer;
 import betterblockentities.render.AltRenderers;
 
 /* minecraft */
@@ -13,6 +14,7 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderBuffers;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderDispatcher;
 import net.minecraft.server.level.BlockDestructionProgress;
+import net.minecraft.world.level.block.entity.BannerBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntity;
 
 /* mojang */
@@ -110,6 +112,27 @@ public abstract class SodiumBlockEntityRenderContextMixin {
         } finally {
             CrumblingRenderContext.pop();
         }
+    }
+
+    @WrapOperation(
+            method = "renderBlockEntity",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/client/renderer/RenderBuffers;crumblingBufferSource()Lnet/minecraft/client/renderer/MultiBufferSource$BufferSource;"
+            )
+    )
+    private static MultiBufferSource.BufferSource renderBannerOverlayAfterTranslucentTerrain(
+            RenderBuffers bufferBuilders,
+            Operation<MultiBufferSource.BufferSource> original,
+            @Local(argsOnly = true) BlockEntity blockEntity
+    ) {
+        BlockEntityExt ext = (BlockEntityExt) blockEntity;
+        if (blockEntity instanceof BannerBlockEntity
+                && ext.terrainRenderingReady()
+                && BBEConfig.OptEnabledTable.ENABLED[ext.optKind() & 0xFF]) {
+            return OverlayRenderer.afterTranslucentTerrain();
+        }
+        return original.call(bufferBuilders);
     }
 
     @Unique

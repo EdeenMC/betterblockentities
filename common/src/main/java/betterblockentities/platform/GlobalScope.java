@@ -29,6 +29,7 @@ public class GlobalScope {
 
     /* runtime render data */
     public static Frustum frustum;
+    public static float bannerPhase = 0;
     public static AltRenderDispatcher altRenderDispatcher;
     public static boolean limitVanillaSignRendering = false;
     public static boolean isItemInvoked = false;
