@@ -19,6 +19,7 @@
     "render.immediate.blockentity.chest.ChestBlockEntityMixin",
     "render.immediate.blockentity.chest.ChestLidControllerAccessor",
     "render.immediate.blockentity.chest.EnderChestBlockEntityMixin",
+    "render.immediate.blockentity.chest.SheetsMixin",
     "render.immediate.blockentity.decordatedpot.DecoratedPotBlockEntityMixin",
     "render.immediate.blockentity.extentions.BlockEntityMixin",
     "render.immediate.blockentity.lectern.LecternBlockEntityMixin",
