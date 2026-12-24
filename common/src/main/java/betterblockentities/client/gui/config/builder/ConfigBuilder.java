@@ -19,6 +19,7 @@ public class ConfigBuilder {
         int defaultBannerGraphics = EnumTypes.BannerGraphicsType.FANCY.ordinal();
         int defaultUpdateScheduler = EnumTypes.UpdateSchedulerType.FAST.ordinal();
         int defaultShadeMode = EnumTypes.ShadeMode.VANILLA.ordinal();
+        int defaultChristmasChest = EnumTypes.ChristmasChestType.VANILLA.ordinal();
 
         List<OptionObject<?>> options = new ArrayList<>(List.of(
                 new BooleanOption("optimize.master", true),
@@ -43,7 +44,7 @@ public class ConfigBuilder {
 
                 new IntegerOption("misc.banner_pose", 1),
                 new IntegerOption("misc.banner_graphics", defaultBannerGraphics),
-                new BooleanOption("misc.christmas_chest", false),
+                new IntegerOption("misc.christmas_chest_mode", defaultChristmasChest),
                 new IntegerOption("misc.sign_text_distance", 16),
                 new BooleanOption("misc.sign_text", true),
                 new BooleanOption("misc.sign_text_culling", true),
