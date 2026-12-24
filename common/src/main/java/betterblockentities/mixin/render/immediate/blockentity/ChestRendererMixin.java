@@ -16,6 +16,6 @@ public class ChestRendererMixin {
     /** Applies Christmas texture override to immediate chest rendering. */
     @ModifyVariable(method = "getChestMaterial", at = @At("HEAD"), argsOnly = true, ordinal = 0)
     private static boolean bbe$useChristmasTextures(boolean vanillaChristmasTextures) {
-        return vanillaChristmasTextures || (ConfigCache.optimizeChests && ConfigCache.christmasChests);
+        return ConfigCache.optimizeChests ? ConfigCache.christmasChests : vanillaChristmasTextures;
     }
 }
