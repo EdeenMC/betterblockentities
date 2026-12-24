@@ -41,7 +41,10 @@
   "bbe.config.storage.main.misc.banner_graphics.tooltip" : "Bestämmer vilket renderings passage baners kommer rendrera i, (Snabb = cutout), (Snygg = Translucent)",
 
   "bbe.config.storage.main.misc.christmas_chest" : "Jul Kistor",
-  "bbe.config.storage.main.misc.christmas_chest.tooltip" : "Används för att stänga AV eller PÅ Jul texturer för kistor",
+  "bbe.config.storage.main.misc.christmas_chest.tooltip" : "Används för att slå PÅ eller AV jultexturer för kistor. Vanilla överlåter det beslutet till spelet",
+  "bbe.config.storage.main.misc.christmas_chest.type.vanilla" : "Vanilla",
+  "bbe.config.storage.main.misc.christmas_chest.type.on" : "På",
+  "bbe.config.storage.main.misc.christmas_chest.type.off" : "Av",
 
   "bbe.config.storage.main.misc.render_passes": "Extra rendering passager",
   "bbe.config.storage.main.misc.render_passes.tooltip": "Bestämmer hur många extra rendering passager en block entitet ska undergå när animering är klar",

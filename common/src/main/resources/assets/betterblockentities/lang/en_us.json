@@ -53,7 +53,10 @@
   "bbe.config.storage.main.misc.banner_graphics.tooltip" : "Decides what renderpass banners should be rendered in, (Fast = cutout), (Fancy = Translucent)",
 
   "bbe.config.storage.main.misc.christmas_chest" : "Christmas Chest",
-  "bbe.config.storage.main.misc.christmas_chest.tooltip" : "Used to toggle Christmas textures ON or OFF for chests",
+  "bbe.config.storage.main.misc.christmas_chest.tooltip" : "Used to toggle Christmas textures ON or OFF for chests. Vanilla leaves that decision up to the game",
+  "bbe.config.storage.main.misc.christmas_chest.type.vanilla" : "Vanilla",
+  "bbe.config.storage.main.misc.christmas_chest.type.on" : "On",
+  "bbe.config.storage.main.misc.christmas_chest.type.off" : "Off",
 
   "bbe.config.storage.main.misc.render_passes" : "Extra Render Passes",
   "bbe.config.storage.main.misc.render_passes.tooltip" : "Decides how many extra render passes to keep a block entity in its animating state after animation finishes",

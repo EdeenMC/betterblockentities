@@ -20,6 +20,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.MonthDay;
 import java.util.Locale;
 
 public class BBEConfig {
@@ -201,7 +202,14 @@ public class BBEConfig {
             ConfigCache.signText = GenericConfigWrapper.MainStorage.signText();
             ConfigCache.signTextRenderDistance = GenericConfigWrapper.MainStorage.signTextDistance();
             ConfigCache.optimizeSigns = GenericConfigWrapper.MainStorage.optimizeSign();
-            ConfigCache.christmasChests = GenericConfigWrapper.MainStorage.useChristmasChestTextures();
+            ConfigCache.christmasChests = switch (EnumTypes.ChristmasChestType.map(GenericConfigWrapper.MainStorage.christmasChestMode())) {
+                case VANILLA -> {
+                    MonthDay today = MonthDay.now();
+                    yield today.getMonthValue() == 12 && today.getDayOfMonth() >= 24 && today.getDayOfMonth() <= 26;
+                }
+                case ON -> true;
+                case OFF -> false;
+            };
             ConfigCache.optimizeChests = GenericConfigWrapper.MainStorage.optimizeChests();
             ConfigCache.optimizeDecoratedPots = GenericConfigWrapper.MainStorage.optimizeDecoratedPot();
             ConfigCache.optimizeBeds = GenericConfigWrapper.MainStorage.optimizeBed();

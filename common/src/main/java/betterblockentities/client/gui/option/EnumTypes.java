@@ -35,4 +35,18 @@ public class EnumTypes {
             return (type == SODIUM) ? 0 : 1;
         }
     }
+
+    public enum ChristmasChestType {
+        VANILLA, ON, OFF;
+        public static ChristmasChestType map(int value) {
+            return switch (value) {
+                case 1 -> ChristmasChestType.ON;
+                case 2 -> ChristmasChestType.OFF;
+                default -> ChristmasChestType.VANILLA;
+            };
+        }
+        public static int map(ChristmasChestType type) {
+            return type.ordinal();
+        }
+    }
 }
