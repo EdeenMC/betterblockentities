@@ -22,7 +22,6 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.model.sprite.SpriteGetter;
 import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.core.Direction;
-import net.minecraft.util.SpecialDates;
 import net.minecraft.util.Util;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.entity.*;
@@ -52,12 +51,8 @@ public class BBEChestRenderer<T extends BlockEntity & LidBlockEntity> implements
 
     public BBEChestRenderer(final BlockEntityRendererProvider.Context context) {
         this.sprites = context.sprites();
-        this.xmasTextures = ConfigCache.christmasChests || xmasTextures();
+        this.xmasTextures = ConfigCache.christmasChests;
         this.models = LAYERS.map((layer) -> new ChestModel(context.bakeLayer(layer)));
-    }
-
-    public static boolean xmasTextures() {
-        return SpecialDates.isExtendedChristmas();
     }
 
     public ChestRenderState createRenderState() {
