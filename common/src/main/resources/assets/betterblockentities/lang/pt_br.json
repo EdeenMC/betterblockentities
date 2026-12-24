@@ -44,7 +44,10 @@
   "bbe.config.storage.main.misc.banner_graphics.type.fancy": "Elegante",
 
   "bbe.config.storage.main.misc.christmas_chest": "Baú de Natal",
-  "bbe.config.storage.main.misc.christmas_chest.tooltip": "Usado para Ativar ou Desativar as texturas de Natal para baús",
+  "bbe.config.storage.main.misc.christmas_chest.tooltip": "Usado para Ativar ou Desativar as texturas de Natal para baús. Vanilla deixa essa decisão ao jogo",
+  "bbe.config.storage.main.misc.christmas_chest.type.vanilla": "Vanilla",
+  "bbe.config.storage.main.misc.christmas_chest.type.on": "Ativado",
+  "bbe.config.storage.main.misc.christmas_chest.type.off": "Desativado",
 
   "bbe.config.storage.main.misc.render_passes": "Passes de Renderização Extras",
   "bbe.config.storage.main.misc.render_passes.tooltip": "Decide quantos passes de renderização extras as entidades de bloco manterão em seu estado de animação após o término da animação",

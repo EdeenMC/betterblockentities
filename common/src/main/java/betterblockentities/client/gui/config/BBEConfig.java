@@ -11,6 +11,9 @@ import betterblockentities.client.gui.storage.ConfigStorageIdentifiers;
 /* minecraft */
 import betterblockentities.client.render.immediate.blockentity.manager.InstancedBlockEntityManager;
 
+/* minecraft */
+import net.minecraft.util.SpecialDates;
+
 /* gson */
 import com.google.gson.*;
 
@@ -200,7 +203,11 @@ public class BBEConfig {
             ConfigCache.signText = GenericConfigWrapper.MainStorage.signText();
             ConfigCache.signTextRenderDistance = GenericConfigWrapper.MainStorage.signTextDistance();
             ConfigCache.optimizeSigns = GenericConfigWrapper.MainStorage.optimizeSign();
-            ConfigCache.christmasChests = GenericConfigWrapper.MainStorage.useChristmasChestTextures();
+            ConfigCache.christmasChests = switch (EnumTypes.ChristmasChestType.map(GenericConfigWrapper.MainStorage.christmasChestMode())) {
+                case VANILLA -> SpecialDates.isExtendedChristmas();
+                case ON -> true;
+                case OFF -> false;
+            };
             ConfigCache.optimizeChests = GenericConfigWrapper.MainStorage.optimizeChests();
             ConfigCache.optimizeDecoratedPots = GenericConfigWrapper.MainStorage.optimizeDecoratedPot();
             ConfigCache.optimizeBeds = GenericConfigWrapper.MainStorage.optimizeBed();

@@ -32,7 +32,7 @@ public class GenericConfigWrapper {
         public static boolean animateDecoratedpot() {return getGenericBooleanOption("animation.decoratedpot");}
         public static int bannerPose() {return getGenericIntegerOption("misc.banner_pose");}
         public static int bannerGraphics() {return getGenericIntegerOption("misc.banner_graphics");}
-        public static boolean useChristmasChestTextures() {return getGenericBooleanOption("misc.christmas_chest");}
+        public static int christmasChestMode() {return getGenericIntegerOption("misc.christmas_chest_mode");}
         public static int signTextDistance() {return getGenericIntegerOption("misc.sign_text_distance");}
         public static boolean signText() {return getGenericBooleanOption("misc.sign_text");}
         public static boolean signTextCulling() {return getGenericBooleanOption("misc.sign_text_culling");}
