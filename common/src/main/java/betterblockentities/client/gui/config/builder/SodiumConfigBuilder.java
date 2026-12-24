@@ -443,15 +443,20 @@ public class SodiumConfigBuilder implements ConfigEntryPoint {
                                 .setStorageHandler(this.saveMainConfigStorageObject)
                 )
                 .addOption(
-                        builder.createBooleanOption(Identifier.parse("bbe:misc.christmas_chest"))
+                        builder.createEnumOption(Identifier.parse("bbe:misc.christmas_chest_mode"), EnumTypes.ChristmasChestType.class)
                                 .setName(Component.translatable("bbe.config.storage.main.misc.christmas_chest"))
                                 .setTooltip(Component.translatable("bbe.config.storage.main.misc.christmas_chest.tooltip"))
-                                .setDefaultValue(false)
+                                .setDefaultValue(EnumTypes.ChristmasChestType.VANILLA)
                                 .setImpact(OptionImpact.LOW)
                                 .setBinding(
-                                        value -> GlobalScope.CONFIG.MAIN.setOption("misc.christmas_chest", value),
-                                        () -> (boolean) GlobalScope.CONFIG.MAIN.getOption("misc.christmas_chest").getValue()
+                                        value -> GlobalScope.CONFIG.MAIN.setOption("misc.christmas_chest_mode", EnumTypes.ChristmasChestType.map(value)),
+                                        () -> EnumTypes.ChristmasChestType.map((int)GlobalScope.CONFIG.MAIN.getOption("misc.christmas_chest_mode").getValue())
                                 )
+                                .setElementNameProvider(e -> new Component[]{
+                                        Component.translatable("bbe.config.storage.main.misc.christmas_chest.type.vanilla"),
+                                        Component.translatable("bbe.config.storage.main.misc.christmas_chest.type.on"),
+                                        Component.translatable("bbe.config.storage.main.misc.christmas_chest.type.off"),
+                                }[e.ordinal()])
                                 .setEnabledProvider(c ->
                                                 c.readBooleanOption(Identifier.parse("bbe:master")) &&
                                                         c.readBooleanOption(Identifier.parse("bbe:optimize.chest")),

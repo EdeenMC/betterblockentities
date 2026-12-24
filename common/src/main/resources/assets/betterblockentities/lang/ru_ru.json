@@ -38,7 +38,10 @@
   "bbe.config.storage.main.misc.banner_graphics.tooltip" : "Определяет, в каком режиме рендеринга следует отображать баннеры (Быстро = вырезанный), (Детально = полупрозрачный).",
 
   "bbe.config.storage.main.misc.christmas_chest" : "Рождественские сундуки",
-  "bbe.config.storage.main.misc.christmas_chest.tooltip" : "Используется для включения или выключения рождественских сундуков",
+  "bbe.config.storage.main.misc.christmas_chest.tooltip" : "Используется для включения или отключения рождественских сундуков. «Ванильно» оставляет это решение за игрой",
+  "bbe.config.storage.main.misc.christmas_chest.type.vanilla" : "Ванильно",
+  "bbe.config.storage.main.misc.christmas_chest.type.on" : "Вкл",
+  "bbe.config.storage.main.misc.christmas_chest.type.off" : "Выкл",
 
   "bbe.config.storage.main.misc.render_passes" : "Дополнительные проходы рендеринга",
   "bbe.config.storage.main.misc.render_passes.tooltip" : "Определяет, сколько дополнительных проходов рендеринга потребуется для сохранения блока-сущности в его анимационном состоянии после завершения анимации",
