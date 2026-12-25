@@ -1,0 +1,89 @@
+
+{
+  "bbe.config.sodium.pagetext.general": "常规",
+  "bbe.config.sodium.pagetext.optimizations": "优化",
+  "bbe.config.sodium.pagetext.animations": "动画",
+  "bbe.config.sodium.pagetext.advanced": "高级",
+
+  "bbe.config.storage.main.optimize.master": "启用 BBE",
+  "bbe.config.storage.main.optimize.master.tooltip": "用于启用或禁用 BBE 及其所有优化",
+
+  "bbe.config.storage.main.misc.shademode": "着色模式",
+  "bbe.config.storage.main.misc.shademode.tooltip": "选择 BBE 优化后的方块实体所使用的着色方式。Sodium 可能会呈现更好的效果，因为它会按顶点而不是按面应用环境光遮蔽和光照贴图，但在方块实体从 Minecraft 原版渲染切换到 Sodium 渲染时，可能会产生明显的视觉差异",
+
+  "bbe.config.storage.main.optimize.chest": "优化箱子",
+  "bbe.config.storage.main.optimize.chest.tooltip": "用于启用或禁用箱子的优化",
+
+  "bbe.config.storage.main.optimize.shulker": "优化潜影盒",
+  "bbe.config.storage.main.optimize.shulker.tooltip": "用于启用或禁用潜影盒的优化",
+
+  "bbe.config.storage.main.optimize.sign": "优化告示牌",
+  "bbe.config.storage.main.optimize.sign.tooltip": "用于启用或禁用告示牌的优化",
+
+  "bbe.config.storage.main.optimize.decoratedpot": "优化饰纹陶罐",
+  "bbe.config.storage.main.optimize.decoratedpot.tooltip": "用于启用或禁用饰纹陶罐的优化",
+
+  "bbe.config.storage.main.optimize.banner": "优化旗帜",
+  "bbe.config.storage.main.optimize.banner.tooltip": "用于启用或禁用旗帜的优化",
+
+  "bbe.config.storage.main.optimize.bell": "优化钟",
+  "bbe.config.storage.main.optimize.bell.tooltip": "用于启用或禁用钟的优化",
+
+  "bbe.config.storage.main.optimize.copper_golem_statue": "优化铜傀儡雕像",
+  "bbe.config.storage.main.optimize.copper_golem_statue.tooltip": "用于启用或禁用铜傀儡雕像的优化",
+
+  "bbe.config.storage.main.optimize.shelf": "优化书架",
+  "bbe.config.storage.main.optimize.shelf.tooltip": "用于启用或禁用书架的优化",
+
+  "bbe.config.storage.main.optimize.campfire": "优化营火",
+  "bbe.config.storage.main.optimize.campfire.tooltip": "用于启用或禁用营火的优化",
+
+  "bbe.config.storage.main.optimize.lectern": "优化讲台",
+  "bbe.config.storage.main.optimize.lectern.tooltip": "用于启用或禁用讲台的优化",
+
+  "bbe.config.storage.main.animation.chest": "箱子动画",
+  "bbe.config.storage.main.animation.chest.tooltip": "用于启用或禁用箱子的动画",
+
+  "bbe.config.storage.main.animation.shulker": "潜影盒动画",
+  "bbe.config.storage.main.animation.shulker.tooltip": "用于启用或禁用潜影盒的动画",
+
+  "bbe.config.storage.main.animation.bell": "钟动画",
+  "bbe.config.storage.main.animation.bell.tooltip": "用于启用或禁用钟的动画",
+
+  "bbe.config.storage.main.animation.decoratedpot": "饰纹陶罐动画",
+  "bbe.config.storage.main.animation.decoratedpot.tooltip": "用于启用或禁用饰纹陶罐的动画",
+
+  "bbe.config.storage.main.misc.banner_graphics": "旗帜图形",
+  "bbe.config.storage.main.misc.banner_graphics.tooltip": "决定旗帜在哪种渲染阶段中绘制（快速 = 裁剪，精细 = 半透明）",
+
+  "bbe.config.storage.main.misc.christmas_chest": "圣诞箱子",
+  "bbe.config.storage.main.misc.christmas_chest.tooltip": "用于启用或禁用箱子的圣诞纹理",
+
+  "bbe.config.storage.main.misc.render_passes": "额外渲染阶段",
+  "bbe.config.storage.main.misc.render_passes.tooltip": "决定动画结束后，为使方块实体保持动画状态而额外保留多少个渲染阶段",
+
+  "bbe.config.storage.main.misc.sign_text": "告示牌文字",
+  "bbe.config.storage.main.misc.sign_text.tooltip": "用于启用或禁用告示牌文字的渲染",
+
+  "bbe.config.storage.main.misc.sign_text_distance": "告示牌文字渲染距离",
+  "bbe.config.storage.main.misc.sign_text_distance.tooltip": "决定从多远的距离（方块数）开始渲染告示牌文字",
+
+  "bbe.config.storage.main.misc.sign_text_culling": "告示牌文字剔除",
+  "bbe.config.storage.main.misc.sign_text_culling.tooltip": "跳过不可见一侧的告示牌文字渲染。用于启用或禁用告示牌文字背面剔除",
+
+  "bbe.config.storage.main.misc.update_scheduler": "更新调度器",
+  "bbe.config.storage.main.misc.update_scheduler.tooltip": "决定使用哪种更新调度器。智能模式会根据可见性等多种因素更新方块实体（不进行直接更新），而快速模式会立即更新",
+  "bbe.config.storage.main.misc.update_scheduler.tooltip_notavailable": "由于检测到不兼容的模组，此选项不可用",
+
+  "bbe.config.storage.main.misc.update_scheduler.type.fast": "快速",
+  "bbe.config.storage.main.misc.update_scheduler.type.smart": "智能",
+
+  "bbe.config.storage.main.misc.banner_graphics.type.fast": "快速",
+  "bbe.config.storage.main.misc.banner_graphics.type.fancy": "精细",
+
+  "bbe.config.storage.main.misc.shademode.type.sodium": "Sodium",
+  "bbe.config.storage.main.misc.shademode.type.vanilla": "原版",
+
+  "bbe.config.storage.main.misc.banner_pose": "旗帜姿势",
+  "bbe.config.storage.main.misc.banner_pose.tooltip": "将旗帜布面或旗面旋转到预设位置"
+}
