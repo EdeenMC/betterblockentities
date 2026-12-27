@@ -7,14 +7,14 @@ import betterblockentities.client.gui.config.ConfigCache;
 import net.minecraft.client.renderer.blockentity.ChestRenderer;
 
 /* mixin */
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
 @Mixin(ChestRenderer.class)
 public class ChestRendererMixin {
-    /** Applies Christmas texture override to immediate chest rendering. */
-    @ModifyVariable(method = "getChestMaterial", at = @At("HEAD"), argsOnly = true, ordinal = 0)
+    /** Makes vanilla's Christmas check follow our Christmas chest option. */
+    @ModifyReturnValue(method = "xmasTextures", at = @At("RETURN"))
     private static boolean bbe$useChristmasTextures(boolean vanillaChristmasTextures) {
         return ConfigCache.optimizeChests ? ConfigCache.christmasChests : vanillaChristmasTextures;
     }
