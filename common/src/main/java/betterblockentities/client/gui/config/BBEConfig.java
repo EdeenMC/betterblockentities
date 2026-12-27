@@ -104,7 +104,7 @@ public class BBEConfig {
                 String key = keyEl.getAsString().toLowerCase(Locale.ROOT);
 
                 /* existing option in default storage */
-                OptionObject<?> opt = storage.getOption(key);
+                OptionObject<?> opt = storage.getAllOptions().get(key);
                 if (opt == null) continue; //unknown option in file, ignore
 
                 if (valEl.isJsonNull()) {
