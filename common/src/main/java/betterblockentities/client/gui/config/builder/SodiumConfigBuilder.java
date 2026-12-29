@@ -48,7 +48,7 @@ public class SodiumConfigBuilder implements ConfigEntryPoint {
                                 .setTooltip(
                                         Component.translatable("bbe.config.storage.main.misc.shademode.tooltip")
                                 )
-                                .setDefaultValue(EnumTypes.ShadeMode.SODIUM)
+                                .setDefaultValue(EnumTypes.ShadeMode.VANILLA)
                                 .setImpact(OptionImpact.VARIES)
                                 .setBinding(
                                         value -> GlobalScope.CONFIG.MAIN.setOption("misc.shademode", EnumTypes.ShadeMode.map(value)),
