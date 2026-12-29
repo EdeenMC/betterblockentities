@@ -436,8 +436,9 @@ public class SodiumConfigBuilder implements ConfigEntryPoint {
                                 }[e.ordinal()])
                                 .setEnabledProvider(c ->
                                                 c.readBooleanOption(Identifier.parse("bbe:master")) &&
-                                                        c.readBooleanOption(Identifier.parse("bbe:optimize.banner")),
-                                        Identifier.parse("bbe:master"), Identifier.parse("bbe:optimize.banner")
+                                                        c.readBooleanOption(Identifier.parse("bbe:optimize.banner")) &&
+                                                        !c.readBooleanOption(Identifier.parse("sodium:quality.graphics")), //improved transparency
+                                        Identifier.parse("bbe:master"), Identifier.parse("bbe:optimize.banner"), Identifier.parse("sodium:quality.graphics")
                                 )
                                 .setFlags(OptionFlag.REQUIRES_ASSET_RELOAD)
                                 .setStorageHandler(this.saveMainConfigStorageObject)

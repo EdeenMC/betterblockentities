@@ -35,7 +35,7 @@
   "bbe.config.storage.main.animation.decoratedpot.tooltip": "Används för att stänga AV eller PÅ animationer för dekorerade krukor",
 
   "bbe.config.storage.main.misc.banner_graphics" : "Baner Grafik",
-  "bbe.config.storage.main.misc.banner_graphics.tooltip" : "Bestämmer vilket renderings passage baners kommer rendrera i, (Snabb = cutout), (Snygg = Translucent)",
+  "bbe.config.storage.main.misc.banner_graphics.tooltip" : "Bestämmer hur baners ska visas, (Snabb = Ogenomskinlig), (Snygg = Genomskinlig). Snygga baners visas inte korrekt med Bättre genomskinlighet, så Snabb används alltid medan inställningen är på",
 
   "bbe.config.storage.main.misc.christmas_chest" : "Jul Kistor",
   "bbe.config.storage.main.misc.christmas_chest.tooltip" : "Används för att slå PÅ eller AV jultexturer för kistor. Vanilla överlåter det beslutet till spelet",

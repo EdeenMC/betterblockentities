@@ -53,7 +53,7 @@
   "bbe.config.storage.main.animation.decoratedpot.tooltip" : "Used to toggle decorated pot animations ON or OFF",
 
   "bbe.config.storage.main.misc.banner_graphics" : "Banner Graphics",
-  "bbe.config.storage.main.misc.banner_graphics.tooltip" : "Decides what renderpass banners should be rendered in, (Fast = cutout), (Fancy = Translucent)",
+  "bbe.config.storage.main.misc.banner_graphics.tooltip" : "Decides how banners should be displayed, (Fast = Opaque), (Fancy = Translucent). Fancy banners visually break with Improved Transparency, so Fast is always used while it's on",
 
   "bbe.config.storage.main.misc.christmas_chest" : "Christmas Chest",
   "bbe.config.storage.main.misc.christmas_chest.tooltip" : "Used to toggle Christmas textures ON or OFF for chests. Vanilla leaves that decision up to the game",

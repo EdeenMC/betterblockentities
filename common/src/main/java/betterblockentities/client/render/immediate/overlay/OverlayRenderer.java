@@ -1,6 +1,7 @@
 package betterblockentities.client.render.immediate.overlay;
 
 /* local */
+import betterblockentities.client.gui.config.BBEConfig;
 import betterblockentities.client.render.immediate.blockentity.extentions.BlockEntityRenderStateExt;
 
 /* minecraft */
@@ -31,10 +32,14 @@ public final class OverlayRenderer {
         OverlayNodeStorage.SubmitParameters parameters;
 
         if (blockEntity instanceof BannerBlockEntity) {
+            /* only fancy banner flags are part of the translucent terrain */
+            OverlayDrawPhase flagPhase = BBEConfig.useFancyBanners()
+                    ? OverlayDrawPhase.AFTER_TRANSLUCENT_TERRAIN : OverlayDrawPhase.BEFORE_TRANSLUCENT_TERRAIN;
+
             parameters = new OverlayNodeStorage.SubmitParameters(
                     call -> call.model() instanceof BannerFlagModel ?
                     new OverlayNodeStorage.SubmitResolution(
-                        OverlayDrawPhase.AFTER_TRANSLUCENT_TERRAIN, GlobalScope.bannerPhase
+                        flagPhase, GlobalScope.bannerPhase
                     ) :
                     new OverlayNodeStorage.SubmitResolution(
                         OverlayDrawPhase.BEFORE_TRANSLUCENT_TERRAIN, null
@@ -66,9 +71,10 @@ public final class OverlayRenderer {
     ) {
         S resolvedState = modelStateOverride == null ? state : (S) modelStateOverride;
 
+        /* same as vanilla, overlays on solid models are drawn with the solid features, even with improved transparency on */
         SimpleFeatureRenderPhase renderPhase = switch (phase) {
             case AFTER_TRANSLUCENT_TERRAIN -> collection.afterTerrain;
-            case BEFORE_TRANSLUCENT_TERRAIN -> collection.breakingOverlay;
+            case BEFORE_TRANSLUCENT_TERRAIN -> collection.solid;
         };
 
         RenderType crumblingRenderType = ModelBakery.DESTROY_TYPES.get(crumblingOverlay.progress());
