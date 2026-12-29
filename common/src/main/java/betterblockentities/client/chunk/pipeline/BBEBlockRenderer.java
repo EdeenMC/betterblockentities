@@ -303,6 +303,7 @@ public class BBEBlockRenderer  {
                 ? ChunkSectionLayer.TRANSLUCENT : ChunkSectionLayer.CUTOUT;
 
         /* emit base canvas */
+        emitter.setSprite(Sheets.BANNER_PATTERN_BASE);
         emitter.setRenderType(rt);
         emitter.setColor(BannerRenderer.DYED_PATTERN_COLOR.pick(bannerBlockEntity.getBaseColor()));
         emitter.setFlag(BBEEmitter.NO_QUAD_SPLITTING);
