@@ -6,7 +6,10 @@ import betterblockentities.client.chunk.pipeline.BBEEmitter;
 /* minecraft */
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.LightCoordsUtil;
+import net.minecraft.world.level.CardinalLighting;
+import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.ChestType;
 
 /* sodium */
 import net.caffeinemc.mods.sodium.client.model.light.data.QuadLightData;
@@ -24,6 +27,9 @@ public class QuadLighter {
     private static final Vector3f Light0_Direction = new Vector3f(0.2F, 1.0F, -0.7F).normalize();
     private static final Vector3f Light1_Direction = new Vector3f(-0.2F, 1.0F, 0.7F).normalize();
 
+    /** same as Light1_Direction, but it comes from below in the nether, see {@link com.mojang.blaze3d.platform.Lighting#updateLevel} */
+    private static final Vector3f Nether_Light1_Direction = new Vector3f(-0.2F, -1.0F, 0.7F).normalize();
+
     private LevelSlice slice;
 
     public void prepare(LevelSlice slice) {
@@ -39,19 +45,42 @@ public class QuadLighter {
      *      lightAccum = min(1.0, (max(dot(light0, normal), 0.0) + max(dot(light1, normal), 0.0)) * 0.6 + 0.4);
      *
      */
-    private static float computeDirectionalLight(MutableQuadViewImpl quad) {
+    private float computeDirectionalLight(MutableQuadViewImpl quad) {
         Vector3f normal = quad.faceNormal();
 
+        Vector3f light1Direction = this.slice.cardinalLighting() == CardinalLighting.NETHER ? Nether_Light1_Direction : Light1_Direction;
+
         float light0 = Math.max(0.0F, Light0_Direction.dot(normal));
-        float light1 = Math.max(0.0F, Light1_Direction.dot(normal));
+        float light1 = Math.max(0.0F, light1Direction.dot(normal));
 
         return Math.min(1.0F, (light0 + light1) * MINECRAFT_LIGHT_POWER + MINECRAFT_AMBIENT_LIGHT);
+    }
+
+    /**
+     * Mirrors {@link net.minecraft.client.renderer.blockentity.BrightnessCombiner},
+     * both halves of a double chest use the brightest light of the two
+     */
+    private int getLightCoords(BlockPos pos, BlockState state) {
+        int light = LightCoordsUtil.getLightCoords(LightCoordsUtil.BrightnessGetter.DEFAULT, this.slice, state, pos);
+
+        if (!state.hasProperty(ChestBlock.TYPE) || state.getValue(ChestBlock.TYPE) == ChestType.SINGLE) return light;
+
+        BlockPos otherPos = ChestBlock.getConnectedBlockPos(pos, state);
+        BlockState otherState = this.slice.getBlockState(otherPos);
+
+        if (!otherState.is(state.getBlock()) ||
+                otherState.getValue(ChestBlock.TYPE) != state.getValue(ChestBlock.TYPE).getOpposite() ||
+                otherState.getValue(ChestBlock.FACING) != state.getValue(ChestBlock.FACING)) {
+            return light;
+        }
+
+        return LightCoordsUtil.max(light, LightCoordsUtil.getLightCoords(this.slice, otherPos));
     }
 
     public void shadeEntityQuad(BlockPos pos, BlockState state, boolean emissive, MutableQuadViewImpl quad, QuadLightData out) {
         int light = emissive
                 ? LightCoordsUtil.FULL_BRIGHT
-                : LightCoordsUtil.getLightCoords(LightCoordsUtil.BrightnessGetter.DEFAULT, this.slice, state, pos);
+                : this.getLightCoords(pos, state);
 
         float brightness = emissive ? 1.0F : computeDirectionalLight(quad);
 
