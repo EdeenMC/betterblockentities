@@ -35,10 +35,10 @@
   "bbe.config.storage.main.animation.decoratedpot.tooltip" : "Используется для включения или выключения анимаций ваз",
 
   "bbe.config.storage.main.misc.banner_graphics" : "Графика баннеров",
-  "bbe.config.storage.main.misc.banner_graphics.tooltip" : "Определяет, в каком режиме рендеринга следует отображать баннеры (Быстро = вырезанный), (Детально = полупрозрачный).",
+  "bbe.config.storage.main.misc.banner_graphics.tooltip" : "Определяет, в каком режиме рендеринга следует отображать баннеры («Быстро» = непрозрачные), («Детально» = полупрозрачные). С опцией «Улучшенная прозрачность» баннеры в режиме «Детально» отображаются некорректно, поэтому, пока она включена, всегда используется режим «Быстро».",
 
   "bbe.config.storage.main.misc.christmas_chest" : "Рождественские сундуки",
-  "bbe.config.storage.main.misc.christmas_chest.tooltip" : "Используется для включения или отключения рождественских сундуков. «Ванильно» оставляет это решение за игрой",
+  "bbe.config.storage.main.misc.christmas_chest.tooltip" : "Используется для включения или выключения рождественских сундуков. «Ванильно» оставляет это решение за игрой",
   "bbe.config.storage.main.misc.christmas_chest.type.vanilla" : "Ванильно",
   "bbe.config.storage.main.misc.christmas_chest.type.on" : "Вкл",
   "bbe.config.storage.main.misc.christmas_chest.type.off" : "Выкл",

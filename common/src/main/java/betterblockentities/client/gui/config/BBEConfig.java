@@ -10,6 +10,7 @@ import betterblockentities.client.gui.storage.ConfigStorageIdentifiers;
 import betterblockentities.client.render.immediate.blockentity.manager.InstancedBlockEntityManager;
 
 /* minecraft */
+import net.minecraft.client.Minecraft;
 import net.minecraft.util.SpecialDates;
 
 /* gson */
@@ -235,6 +236,15 @@ public class BBEConfig {
         }
 
         OptEnabledTable.rebuildFromConfig();
+    }
+
+    /**
+     * fancy banners are part of the translucent terrain, improved transparency can't keep the order of their layers
+     * and renders them incorrectly, so we use fast banners while the setting's on
+     */
+    public static boolean useFancyBanners() {
+        return ConfigCache.bannerGraphics == EnumTypes.BannerGraphicsType.FANCY.ordinal() &&
+                !Minecraft.getInstance().options.improvedTransparency().get();
     }
 
     /**

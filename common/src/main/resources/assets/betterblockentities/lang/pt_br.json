@@ -35,7 +35,7 @@
   "bbe.config.storage.main.animation.decoratedpot.tooltip": "Usado para Ativar ou Desativar as animações de Vaso Decorado",
 
   "bbe.config.storage.main.misc.banner_graphics": "Gráficos do Estandarte",
-  "bbe.config.storage.main.misc.banner_graphics.tooltip": "Define qual o tipo de passe de renderização os estandartes serão renderizados (Rápido = recorte, Elegante = translúcido)",
+  "bbe.config.storage.main.misc.banner_graphics.tooltip": "Define como os estandartes serão exibidos (Rápido = opaco, Elegante = translúcido). Estandartes no modo Elegante quebram visualmente com a opção Transparência melhorada, então o modo Rápido é sempre usado enquanto a opção estiver ativada",
 
   "bbe.config.storage.main.misc.banner_graphics.type.fast": "Rápido",
   "bbe.config.storage.main.misc.banner_graphics.type.fancy": "Elegante",

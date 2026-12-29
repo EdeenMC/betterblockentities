@@ -3,6 +3,7 @@ package betterblockentities.client.chunk.pipeline;
 /* local */
 import betterblockentities.client.chunk.section.SectionUpdateDispatcher;
 import betterblockentities.client.model.geometry.ModelResourceUtil;
+import betterblockentities.client.gui.config.BBEConfig;
 import betterblockentities.client.gui.config.ConfigCache;
 import betterblockentities.client.gui.option.EnumTypes;
 import betterblockentities.client.model.geometry.GeometryRegistry;
@@ -298,8 +299,7 @@ public class BBEBlockRenderer  {
         emitter.setRenderType(ChunkSectionLayer.SOLID);
         emitter.emit(PRIMARY_MODEL_PARTS, isFaceCulled, emitter::buffer);
 
-        int fancy = EnumTypes.BannerGraphicsType.FANCY.ordinal();
-        ChunkSectionLayer rt = (ConfigCache.bannerGraphics == fancy)
+        ChunkSectionLayer rt = BBEConfig.useFancyBanners()
                 ? ChunkSectionLayer.TRANSLUCENT : ChunkSectionLayer.CUTOUT;
 
         /* emit base canvas */
