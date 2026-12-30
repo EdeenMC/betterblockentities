@@ -23,6 +23,7 @@ public final class SupportedModelLayers {
     public static final ModelLayerLocation COPPER_GOLEM_RUNNING = ModelLayers.COPPER_GOLEM_RUNNING;
     public static final ModelLayerLocation COPPER_GOLEM_SITTING = ModelLayers.COPPER_GOLEM_SITTING;
     public static final ModelLayerLocation COPPER_GOLEM_STAR = ModelLayers.COPPER_GOLEM_STAR;
+    public static final ModelLayerLocation LECTERN_BOOK = ModelLayers.BOOK;
 
     public static final ModelLayerLocation[] ALL = {
             CHEST,
@@ -39,6 +40,7 @@ public final class SupportedModelLayers {
             COPPER_GOLEM,
             COPPER_GOLEM_RUNNING,
             COPPER_GOLEM_SITTING,
-            COPPER_GOLEM_STAR
+            COPPER_GOLEM_STAR,
+            LECTERN_BOOK
     };
 }

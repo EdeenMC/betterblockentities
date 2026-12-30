@@ -3,6 +3,7 @@ package betterblockentities.mixin.render.immediate.blockentity;
 /* local */
 import betterblockentities.client.render.immediate.blockentity.extentions.BlockEntityExt;
 import betterblockentities.client.render.immediate.blockentity.manager.InstancedBlockEntityManager;
+import betterblockentities.client.render.immediate.blockentity.misc.RenderingMode;
 
 /* minecraft */
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -22,8 +23,8 @@ public class LecternBlockEntityMixin {
         BlockEntity blockEntity = (BlockEntity)(Object)this;
         BlockEntityExt ext = (BlockEntityExt)(Object)blockEntity;
 
+        ext.bbe$setRenderingMode(RenderingMode.TERRAIN);
         ext.bbe$setTerrainMeshReady(true);
-        ext.bbe$setSpecialManager(true);
         ext.bbe$setOptKind(InstancedBlockEntityManager.OptKind.LECTERN);
 
         ext.bbe$setSupportedBlockEntity(

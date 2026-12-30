@@ -34,6 +34,9 @@ import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
+/* mojang */
+import com.mojang.math.Axis;
+
 /* sodium */
 import net.caffeinemc.mods.sodium.client.render.chunk.compile.pipeline.BlockRenderer;
 import net.caffeinemc.mods.sodium.client.render.model.MutableQuadViewImpl;
@@ -119,6 +122,12 @@ public class BBEBlockRenderer  {
         else if (block instanceof CopperGolemStatueBlock) {
             if (ConfigCache.optimizeCopperGolemStatue && !AltRenderers.hasRendererOverride(blockEntity.getType())) {
                 emitCopperGolemStatue(isFaceCulled, random, state, this.emitter);
+            }
+        }
+
+        else if (block instanceof LecternBlock) {
+            if (ConfigCache.optimizeLectern && !AltRenderers.hasRendererOverride(blockEntity.getType())) {
+                emitLecternBook(isFaceCulled, random, state, this.emitter);
             }
         }
 
@@ -344,6 +353,32 @@ public class BBEBlockRenderer  {
         emitter.setSprite(sprite);
         emitter.setRenderType(ChunkSectionLayer.SOLID);
         emitter.setTransformation(CopperGolemStatueBlockRenderer.modelTransformation(facing));
+        emitter.emit(PRIMARY_MODEL_PARTS, isFaceCulled, emitter::buffer);
+
+        clearParts();
+        emitter.clear();
+    }
+
+    private void emitLecternBook(Predicate<Direction> isFaceCulled, RandomSource random, BlockState state, BBEEmitter emitter) {
+        if (!state.getValue(BlockStateProperties.HAS_BOOK)) {
+            return;
+        }
+
+        final ModelLayerLocation layer = ModelResourceUtil.getLecternBookLayer();
+        final Map<String, BlockStateModel> pairs = tryGetPairs(layer);
+
+        if (pairs.isEmpty()) {
+            return;
+        }
+
+        ModelResourceUtil.collectMultiModelParts(PRIMARY_MODEL_PARTS, pairs.values(), random);
+
+        Direction facing = state.getValue(BlockStateProperties.HORIZONTAL_FACING);
+
+        emitter.setShadeMode(SodiumShadeMode.VANILLA);
+        emitter.setSprite(EnchantTableRenderer.BOOK_TEXTURE);
+        emitter.setRenderType(ChunkSectionLayer.SOLID);
+        emitter.setRotation(Axis.YP.rotationDegrees(-facing.getClockWise().toYRot()));
         emitter.emit(PRIMARY_MODEL_PARTS, isFaceCulled, emitter::buffer);
 
         clearParts();

@@ -67,6 +67,10 @@ public class ModelResourceUtil {
         return ModelLayers.DECORATED_POT_SIDES;
     }
 
+    public static ModelLayerLocation getLecternBookLayer() {
+        return ModelLayers.BOOK;
+    }
+
     public static void collectSingleModelParts(ArrayList<BlockStateModelPart> parts, BlockStateModel model, RandomSource random) {
         if (model != null) {
             model.collectParts(random, parts);
