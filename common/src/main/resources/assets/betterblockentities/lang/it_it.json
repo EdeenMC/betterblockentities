@@ -1,0 +1,89 @@
+
+{
+  "bbe.config.sodium.pagetext.general": "Generale",
+  "bbe.config.sodium.pagetext.optimizations": "Ottimizzazioni",
+  "bbe.config.sodium.pagetext.animations": "Animazioni",
+  "bbe.config.sodium.pagetext.advanced": "Avanzate",
+
+  "bbe.config.storage.main.optimize.master": "Attiva BBE",
+  "bbe.config.storage.main.optimize.master.tooltip": "Consente di attivare o disattivare BBE e tutte le sue ottimizzazioni",
+
+  "bbe.config.storage.main.misc.shademode": "Modalità di ombreggiatura",
+  "bbe.config.storage.main.misc.shademode.tooltip": "Sceglie il metodo di ombreggiatura da utilizzare per le entità a blocchi ottimizzate da BBE. Sodium può offrire un aspetto migliore perché applica l'occlusione ambientale e le mappe di illuminazione per vertice anziché per faccia, ma può causare differenze visive evidenti durante il passaggio delle entità a blocchi tra il rendering di Minecraft vanilla e quello di Sodium",
+
+  "bbe.config.storage.main.optimize.chest": "Ottimizza i bauli",
+  "bbe.config.storage.main.optimize.chest.tooltip": "Consente di attivare o disattivare le ottimizzazioni dei bauli",
+
+  "bbe.config.storage.main.optimize.shulker": "Ottimizza le scatole di Shulker",
+  "bbe.config.storage.main.optimize.shulker.tooltip": "Consente di attivare o disattivare le ottimizzazioni delle scatole di Shulker",
+
+  "bbe.config.storage.main.optimize.sign": "Ottimizza i cartelli",
+  "bbe.config.storage.main.optimize.sign.tooltip": "Consente di attivare o disattivare le ottimizzazioni dei cartelli",
+
+  "bbe.config.storage.main.optimize.decoratedpot": "Ottimizza i vasi decorati",
+  "bbe.config.storage.main.optimize.decoratedpot.tooltip": "Consente di attivare o disattivare le ottimizzazioni dei vasi decorati",
+
+  "bbe.config.storage.main.optimize.banner": "Ottimizza gli stendardi",
+  "bbe.config.storage.main.optimize.banner.tooltip": "Consente di attivare o disattivare le ottimizzazioni degli stendardi",
+
+  "bbe.config.storage.main.optimize.bell": "Ottimizza le campane",
+  "bbe.config.storage.main.optimize.bell.tooltip": "Consente di attivare o disattivare le ottimizzazioni delle campane",
+
+  "bbe.config.storage.main.optimize.copper_golem_statue": "Ottimizza le statue dei golem di rame",
+  "bbe.config.storage.main.optimize.copper_golem_statue.tooltip": "Consente di attivare o disattivare le ottimizzazioni delle statue dei golem di rame",
+
+  "bbe.config.storage.main.optimize.shelf": "Ottimizza gli scaffali",
+  "bbe.config.storage.main.optimize.shelf.tooltip": "Consente di attivare o disattivare le ottimizzazioni degli scaffali",
+
+  "bbe.config.storage.main.optimize.campfire": "Ottimizza i falò",
+  "bbe.config.storage.main.optimize.campfire.tooltip": "Consente di attivare o disattivare le ottimizzazioni dei falò",
+
+  "bbe.config.storage.main.optimize.lectern": "Ottimizza i leggii",
+  "bbe.config.storage.main.optimize.lectern.tooltip": "Consente di attivare o disattivare le ottimizzazioni dei leggii",
+
+  "bbe.config.storage.main.animation.chest": "Anima i bauli",
+  "bbe.config.storage.main.animation.chest.tooltip": "Consente di attivare o disattivare le animazioni dei bauli",
+
+  "bbe.config.storage.main.animation.shulker": "Anima le scatole di Shulker",
+  "bbe.config.storage.main.animation.shulker.tooltip": "Consente di attivare o disattivare le animazioni delle scatole di Shulker",
+
+  "bbe.config.storage.main.animation.bell": "Anima le campane",
+  "bbe.config.storage.main.animation.bell.tooltip": "Consente di attivare o disattivare le animazioni delle campane",
+
+  "bbe.config.storage.main.animation.decoratedpot": "Anima i vasi decorati",
+  "bbe.config.storage.main.animation.decoratedpot.tooltip": "Consente di attivare o disattivare le animazioni dei vasi decorati",
+
+  "bbe.config.storage.main.misc.banner_graphics": "Grafica degli stendardi",
+  "bbe.config.storage.main.misc.banner_graphics.tooltip": "Determina in quale passata di rendering vengono disegnati gli stendardi (Veloce = ritaglio, Elaborata = traslucido)",
+
+  "bbe.config.storage.main.misc.christmas_chest": "Bauli natalizi",
+  "bbe.config.storage.main.misc.christmas_chest.tooltip": "Consente di attivare o disattivare le texture natalizie dei bauli",
+
+  "bbe.config.storage.main.misc.render_passes": "Passate di rendering aggiuntive",
+  "bbe.config.storage.main.misc.render_passes.tooltip": "Determina quante passate di rendering aggiuntive vengono mantenute per conservare un'entità a blocchi nel suo stato di animazione dopo la fine dell'animazione",
+
+  "bbe.config.storage.main.misc.sign_text": "Testo dei cartelli",
+  "bbe.config.storage.main.misc.sign_text.tooltip": "Consente di attivare o disattivare il rendering del testo dei cartelli",
+
+  "bbe.config.storage.main.misc.sign_text_distance": "Distanza di rendering del testo dei cartelli",
+  "bbe.config.storage.main.misc.sign_text_distance.tooltip": "Determina a quale distanza, in blocchi, inizia il rendering del testo dei cartelli",
+
+  "bbe.config.storage.main.misc.sign_text_culling": "Culling del testo dei cartelli",
+  "bbe.config.storage.main.misc.sign_text_culling.tooltip": "Salta il rendering del testo dei cartelli sul lato non visibile. Consente di attivare o disattivare il culling delle facce posteriori del testo dei cartelli",
+
+  "bbe.config.storage.main.misc.update_scheduler": "Pianificatore degli aggiornamenti",
+  "bbe.config.storage.main.misc.update_scheduler.tooltip": "Determina quale pianificatore degli aggiornamenti utilizzare. Intelligente aggiorna le entità a blocchi in base a diversi fattori, come la visibilità, senza aggiornamenti diretti, mentre Veloce le aggiorna immediatamente",
+  "bbe.config.storage.main.misc.update_scheduler.tooltip_notavailable": "Questa opzione non è disponibile perché è stata rilevata una mod incompatibile",
+
+  "bbe.config.storage.main.misc.update_scheduler.type.fast": "Veloce",
+  "bbe.config.storage.main.misc.update_scheduler.type.smart": "Intelligente",
+
+  "bbe.config.storage.main.misc.banner_graphics.type.fast": "Veloce",
+  "bbe.config.storage.main.misc.banner_graphics.type.fancy": "Elaborata",
+
+  "bbe.config.storage.main.misc.shademode.type.sodium": "Sodium",
+  "bbe.config.storage.main.misc.shademode.type.vanilla": "Vanilla",
+
+  "bbe.config.storage.main.misc.banner_pose": "Posizione dello stendardo",
+  "bbe.config.storage.main.misc.banner_pose.tooltip": "Ruota la tela o il tessuto dello stendardo in una posizione predefinita"
+}
