@@ -31,7 +31,7 @@ public final class InstancedBlockEntityManager {
     /* runtime state */
     private boolean animating;
     private boolean durationTask;
-    private float durationTaskStart;
+    private long durationTaskStart;
     private float duration;
 
     /* internal lifecycle phase of this manager */
@@ -63,7 +63,7 @@ public final class InstancedBlockEntityManager {
     /**
      * Starts or updates a temporary duration-based animation. (e.g., Decorated Pots)
      */
-    public void setDurationTask(boolean enabled, float start, float duration) {
+    public void setDurationTask(boolean enabled, long start, float duration) {
         this.durationTask = enabled;
         this.durationTaskStart = start;
         this.duration = duration;
@@ -152,7 +152,7 @@ public final class InstancedBlockEntityManager {
     /**
      * Called by event-driven animations (e.g., Decorated Pots)
      */
-    public void trigger(float start, float duration, boolean animOption) {
+    public void trigger(long start, float duration, boolean animOption) {
         if (!animOption) {
             this.setAnimating(false);
             return;
@@ -176,7 +176,7 @@ public final class InstancedBlockEntityManager {
      */
     private boolean isDurationStillRunning(float partialTicks) {
         if (blockEntity.getLevel() == null) return false;
-        float now = blockEntity.getLevel().getGameTime();
+        long now = blockEntity.getLevel().getGameTime();
 
         float duration = ((now - durationTaskStart) + partialTicks) / this.duration;
 

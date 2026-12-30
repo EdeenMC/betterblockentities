@@ -37,6 +37,10 @@ public final class SectionRebuildCallbacks {
         waiting.remove(key);
     }
 
+    public static void clear() {
+        waiting.clear();
+    }
+
     public static boolean isEmpty() {
         return waiting.isEmpty();
     }
