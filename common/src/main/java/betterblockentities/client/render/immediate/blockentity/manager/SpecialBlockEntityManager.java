@@ -10,10 +10,7 @@ import net.minecraft.client.renderer.blockentity.state.SignRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.block.LecternBlock;
 import net.minecraft.world.level.block.SignBlock;
 import net.minecraft.world.level.block.entity.*;
 import net.minecraft.world.level.block.state.BlockState;
@@ -21,8 +18,6 @@ import net.minecraft.world.phys.Vec3;
 
 /* java/misc */
 import org.jspecify.annotations.Nullable;
-
-import java.util.List;
 
 /**
  * Special cases where we might need special behavior : push the render-state at all times etc...
@@ -55,15 +50,6 @@ public final class SpecialBlockEntityManager {
                     isGloballyRendered
             );
         }
-        else if (blockEntity instanceof LecternBlockEntity lecternBlockEntity) {
-            return LecternManager.extractLecternState(
-                    lecternBlockEntity,
-                    cameraRenderState,
-                    partialTicks,
-                    breakProgress,
-                    isGloballyRendered
-            );
-        }
         else if (blockEntity instanceof CampfireBlockEntity campfireBlockEntity) {
             return CampfireManager.extractCampfireState(
                     campfireBlockEntity,
@@ -84,17 +70,13 @@ public final class SpecialBlockEntityManager {
                 ModelFeatureRenderer.CrumblingOverlay breakProgress,
                 boolean isGloballyRendered
         ) {
-            for (ItemStack stack : blockEntity.getItems()) {
-                if (stack != ItemStack.EMPTY) {
-                    return Minecraft.getInstance().getBlockEntityRenderDispatcher().tryExtractRenderState(
-                            blockEntity,
-                            partialTicks,
-                            breakProgress,
-                            isGloballyRendered
-                    );
-                }
-            }
-            return null;
+            /* only gets here when it has items, see CampfireBlockEntityMixin */
+            return Minecraft.getInstance().getBlockEntityRenderDispatcher().tryExtractRenderState(
+                    blockEntity,
+                    partialTicks,
+                    breakProgress,
+                    isGloballyRendered
+            );
         }
     }
 
@@ -106,37 +88,13 @@ public final class SpecialBlockEntityManager {
                 ModelFeatureRenderer.CrumblingOverlay breakProgress,
                 boolean isGloballyRendered
         ) {
-            for (ItemStack stack : blockEntity.getItems()) {
-                if (stack != ItemStack.EMPTY) {
-                    return Minecraft.getInstance().getBlockEntityRenderDispatcher().tryExtractRenderState(
-                            blockEntity,
-                            partialTicks,
-                            breakProgress,
-                            isGloballyRendered
-                    );
-                }
-            }
-            return null;
-        }
-    }
-
-    private static class LecternManager {
-        private static @Nullable BlockEntityRenderState extractLecternState(
-                LecternBlockEntity blockEntity,
-                CameraRenderState cameraRenderState,
-                float partialTicks,
-                ModelFeatureRenderer.CrumblingOverlay breakProgress,
-                boolean isGloballyRendered
-        ) {
-            if (blockEntity.getBlockState().getValue(LecternBlock.HAS_BOOK)) {
-                return Minecraft.getInstance().getBlockEntityRenderDispatcher().tryExtractRenderState(
-                        blockEntity,
-                        partialTicks,
-                        breakProgress,
-                        isGloballyRendered
-                );
-            }
-            return null;
+            /* only gets here when it has items, see ShelfBlockEntityMixin */
+            return Minecraft.getInstance().getBlockEntityRenderDispatcher().tryExtractRenderState(
+                    blockEntity,
+                    partialTicks,
+                    breakProgress,
+                    isGloballyRendered
+            );
         }
     }
 
@@ -157,6 +115,22 @@ public final class SpecialBlockEntityManager {
                 return null;
             }
 
+            if (!ConfigCache.signTextCulling) {
+                return Minecraft.getInstance().getBlockEntityRenderDispatcher().tryExtractRenderState(
+                        blockEntity,
+                        partialTicks,
+                        breakProgress,
+                        isGloballyRendered
+                );
+            }
+
+            boolean drawFront = isCameraFrontFacing(blockEntity, cameraRenderState);
+
+            /* if the side facing the camera has no text, don't extract this render-state */
+            if (!blockEntity.getText(drawFront ? SignTextSlot.FRONT : SignTextSlot.BACK).hasMessage(false)) {
+                return null;
+            }
+
             SignRenderState editorState = Minecraft.getInstance().getBlockEntityRenderDispatcher().tryExtractRenderState(
                     blockEntity,
                     partialTicks,
@@ -164,33 +138,15 @@ public final class SpecialBlockEntityManager {
                     isGloballyRendered
             );
 
-            if (!ConfigCache.signTextCulling) {
-                return editorState;
-            }
-
-            boolean hasFront = hasAnyText(blockEntity.getText(SignTextSlot.FRONT), false);
-            boolean hasBack  = hasAnyText(blockEntity.getText(SignTextSlot.BACK), false);
-
-            if (!hasFront && !hasBack) {
+            if (editorState == null) {
                 return null;
             }
 
-            boolean frontTest = isCameraFrontFacing(blockEntity, cameraRenderState);
-            boolean drawFront = hasFront && frontTest;
-            boolean drawBack = hasBack && !frontTest;
-
-            /* if both sides are not visible, don't extract this render-state */
-            if (!drawFront && !drawBack || editorState == null) {
-                return null;
-            }
-
-            /* invalidate these accordingly so they don't get rendered */
-            if (!drawFront) {
-                editorState.frontText = null;
-            }
-
-            if (!drawBack) {
+            /* invalidate the side facing away so it doesn't render */
+            if (drawFront) {
                 editorState.backText = null;
+            } else {
+                editorState.frontText = null;
             }
 
             return editorState;
@@ -217,21 +173,6 @@ public final class SpecialBlockEntityManager {
 
             /* small epsilon, reduces flicker */
             return (nx * dx + nz * dz) > 1e-3;
-        }
-
-        private static boolean hasAnyText(SignText text, boolean filtered) {
-            if (text == null) {
-                return false;
-            }
-
-            List<Component> lines = text.getMessages(filtered);
-
-            for (Component line : lines) {
-                if (!line.getString().isEmpty()) {
-                    return true;
-                }
-            }
-            return false;
         }
 
         private static boolean checkDistanceToCamera(Entity cameraEntity, SignBlockEntity blockEntity) {

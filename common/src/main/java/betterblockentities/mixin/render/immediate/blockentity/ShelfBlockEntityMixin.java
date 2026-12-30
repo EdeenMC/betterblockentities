@@ -5,29 +5,44 @@ import betterblockentities.client.render.immediate.blockentity.extentions.BlockE
 import betterblockentities.client.render.immediate.blockentity.manager.InstancedBlockEntityManager;
 
 /* minecraft */
+import net.minecraft.core.NonNullList;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTypes;
 import net.minecraft.world.level.block.entity.ShelfBlockEntity;
 
 /* mixin */
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(ShelfBlockEntity.class)
 public class ShelfBlockEntityMixin {
+    @Shadow @Final private NonNullList<ItemStack> items;
+
     @Inject(method = "<init>", at = @At("TAIL"))
     private void bbe$init(CallbackInfo ci) {
         BlockEntity blockEntity = (BlockEntity)(Object)this;
         BlockEntityExt ext = (BlockEntityExt)(Object)blockEntity;
 
         ext.bbe$setTerrainMeshReady(true);
-        ext.bbe$setSpecialManager(true);
         ext.bbe$setOptKind(InstancedBlockEntityManager.OptKind.SHELF);
 
         ext.bbe$setSupportedBlockEntity(
             blockEntity.getType() == BlockEntityTypes.SHELF
         );
+    }
+
+    /**
+     * Runs whenever the items change on the client. Empty shelves have nothing extra to render,
+     * so we turn their special manager off to skip checks they don't need.
+     */
+    @Inject(method = {"loadAdditional", "applyImplicitComponents"}, at = @At("TAIL"))
+    private void bbe$updateSpecialManager(CallbackInfo ci) {
+        boolean hasItems = this.items.stream().anyMatch(stack -> !stack.isEmpty());
+        ((BlockEntityExt)(Object)this).bbe$setSpecialManager(hasItems);
     }
 }

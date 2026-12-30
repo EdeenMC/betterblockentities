@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.model.object.book.BookModel;
 
 /* mojang */
 import com.mojang.blaze3d.vertex.PoseStack;
@@ -83,6 +84,10 @@ public class ModelBakery {
                 layer == ModelLayers.COPPER_GOLEM_STAR) {
             setupCopperGolemStatue(layer, root, stack);
         }
+
+        else if (layer == ModelLayers.BOOK) {
+            setupLecternBook(layer, root, stack);
+        }
     }
 
     private static void setupShulker(ModelLayerLocation layer, ModelPart root, PoseStack stack) {
@@ -120,6 +125,18 @@ public class ModelBakery {
         stack.rotateDegrees(Axis.XP, 180);
         stack.rotateDegrees(Axis.YP, 180);
         GeometryRegistry.cacheGeometry(layer, root, PlaceHolderSpriteIdentifiers.COPPER_GOLEM_STATUE, stack);
+        stack.popPose();
+    }
+
+    private static void setupLecternBook(ModelLayerLocation layer, ModelPart root, PoseStack stack) {
+        /* same pose and position as LecternRenderer, the book on a lectern doesn't animate */
+        new BookModel(root).setupAnim(BookModel.State.forAnimation(0.0F, 0.1F, 0.9F, 1.2F));
+
+        stack.pushPose();
+        stack.translate(0.5F, 1.0625F, 0.5F);
+        stack.rotateDegrees(Axis.ZP, 67.5F);
+        stack.translate(0.0F, -0.125F, 0.0F);
+        GeometryRegistry.cacheGeometry(layer, root, PlaceHolderSpriteIdentifiers.LECTERN_BOOK, stack);
         stack.popPose();
     }
 

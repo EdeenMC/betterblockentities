@@ -11,6 +11,7 @@ public final class PlaceHolderSpriteIdentifiers {
     public static final Identifier SHULKER = Identifier.withDefaultNamespace("entity/shulker/shulker");
     public static final Identifier BANNER = Identifier.withDefaultNamespace("entity/banner_base");
     public static final Identifier COPPER_GOLEM_STATUE = Identifier.withDefaultNamespace("entity/copper_golem/copper_golem");
+    public static final Identifier LECTERN_BOOK = Identifier.withDefaultNamespace("entity/enchantment/enchanting_table_book");
 
     public static final Identifier[] ALL = {
             CHEST,
@@ -19,6 +20,7 @@ public final class PlaceHolderSpriteIdentifiers {
             DECORATED_POT_SIDES,
             SHULKER,
             BANNER,
-            COPPER_GOLEM_STATUE
+            COPPER_GOLEM_STATUE,
+            LECTERN_BOOK
     };
 }
