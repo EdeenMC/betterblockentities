@@ -38,7 +38,8 @@ public final class ManagerTasks {
     }
 
     public static void process(float partialTicks) {
-        int budget = 256;
+        /* unfinished managers go back into the queue, leave those for the next frame */
+        int budget = Math.min(256, WORK_QUEUE.size());
         while (budget-- > 0) {
             Long key = WORK_QUEUE.poll();
             if (key == null) break;
@@ -71,6 +72,11 @@ public final class ManagerTasks {
         if (entry != null && entry.manager == mgr) {
             ACTIVE_MANAGERS.remove(key);
         }
+    }
+
+    public static void clear() {
+        WORK_QUEUE.clear();
+        ACTIVE_MANAGERS.clear();
     }
 
     private static long getBlockPosKey(InstancedBlockEntityManager mgr) {

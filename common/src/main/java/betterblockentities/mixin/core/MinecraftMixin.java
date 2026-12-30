@@ -3,13 +3,14 @@ package betterblockentities.mixin.core;
 /* local */
 import betterblockentities.platform.GlobalScope;
 import betterblockentities.render.AltRenderDispatcher;
+import betterblockentities.client.chunk.section.SectionRebuildCallbacks;
 import betterblockentities.client.tasks.ManagerTasks;
 
 /* minecraft */
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.main.GameConfig;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.PlayerSkinRenderCache;
 import net.minecraft.client.renderer.block.BlockModelResolver;
@@ -59,6 +60,16 @@ public abstract class MinecraftMixin {
         );
 
         original.call(instance, resourceManager);
+    }
+
+    /**
+     * runs when joining, leaving or changing dimension. block entities of the old level stop ticking,
+     * so their animations would never finish and keep the old level in memory
+     */
+    @Inject(method = "updateLevelInEngines(Lnet/minecraft/client/multiplayer/ClientLevel;Z)V", at = @At("HEAD"))
+    private void bbe$clearManagers(ClientLevel level, boolean stopSound, CallbackInfo ci) {
+        ManagerTasks.clear();
+        SectionRebuildCallbacks.clear();
     }
 
     @WrapOperation(method = "renderFrame",
