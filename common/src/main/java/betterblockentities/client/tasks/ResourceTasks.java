@@ -1,7 +1,6 @@
 package betterblockentities.client.tasks;
 
 /* local */
-import betterblockentities.client.model.geometry.GeometryRegistry;
 import betterblockentities.client.model.geometry.ModelBakery;
 import betterblockentities.platform.GlobalScope;
 
@@ -15,10 +14,6 @@ public class ResourceTasks {
 
     public static int populateGeometryRegistry() {
         try {
-            if (!GeometryRegistry.getCache().isEmpty()) {
-                GlobalScope.LOGGER.info("Clearing geometry registry!");
-                GeometryRegistry.clearCache();
-            }
             if (ModelBakery.generateAppend() == COMPLETE) {
                 GlobalScope.LOGGER.info("Geometry registry populated! Task successfully completed");
                 return COMPLETE;

@@ -13,7 +13,6 @@ import net.minecraft.resources.Identifier;
 import com.mojang.blaze3d.vertex.PoseStack;
 
 /* java/misc */
-import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 public final class GeometryRegistry {
@@ -25,13 +24,5 @@ public final class GeometryRegistry {
 
     public static BlockStateModel getModel(ModelLayerLocation layer) {
         return CACHE.get(layer);
-    }
-
-    public static void clearCache() {
-        CACHE.clear();
-    }
-
-    public static Map<ModelLayerLocation, BlockStateModel> getCache() {
-        return CACHE;
     }
 }
