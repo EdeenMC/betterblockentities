@@ -36,6 +36,7 @@ sourceSets {
 repositories {
     maven("https://maven.caffeinemc.net/releases")
     maven("https://maven.caffeinemc.net/snapshots")
+    maven("https://api.modrinth.com/maven")
     mavenLocal()
 }
 
@@ -53,6 +54,7 @@ dependencies {
     fabricModule("fabric-renderer-api-v1")
 
     implementation("net.caffeinemc:sodium-fabric:${BuildConfig.SODIUM_VERSION}")
+    compileOnly("maven.modrinth:iris:${BuildConfig.IRIS_VERSION}")
 
     annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.0")
     compileOnly("io.github.llamalad7:mixinextras-common:0.5.0")
