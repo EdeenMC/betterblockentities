@@ -19,7 +19,7 @@ object BuildConfig {
 
     //sodium version (needs to vary between snapshot builds and releases)
     //because of the different artifact naming schemes
-    const val SODIUM_VERSION: String = "0.9.3-beta.3+mc26.3"
+    const val SODIUM_VERSION: String = "0.9.4+mc26.3"
 
     //iris version (only used to compile against its api)
     const val IRIS_VERSION: String = "1.12.3+26.3-fabric"
