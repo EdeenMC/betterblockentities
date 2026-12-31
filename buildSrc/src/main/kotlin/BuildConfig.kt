@@ -25,5 +25,5 @@ object BuildConfig {
     const val IRIS_VERSION: String = "1.12.3+26.3-fabric"
 
     //BBE mod version (remember to bump!!!)
-    const val MOD_VERSION: String = "1.5.2"
+    const val MOD_VERSION: String = "1.5.3"
 }
