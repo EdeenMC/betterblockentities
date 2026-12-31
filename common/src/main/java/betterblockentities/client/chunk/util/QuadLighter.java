@@ -5,6 +5,7 @@ import betterblockentities.client.chunk.pipeline.BBEEmitter;
 
 /* minecraft */
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.level.CardinalLighting;
 import net.minecraft.world.level.block.ChestBlock;
@@ -31,9 +32,11 @@ public class QuadLighter {
     private static final Vector3f Nether_Light1_Direction = new Vector3f(-0.2F, -1.0F, 0.7F).normalize();
 
     private LevelSlice slice;
+    private boolean shaderPackInUse;
 
     public void prepare(LevelSlice slice) {
         this.slice = slice;
+        this.shaderPackInUse = IrisCompat.isShaderPackInUse();
     }
 
     /**
@@ -46,9 +49,18 @@ public class QuadLighter {
      *
      */
     private float computeDirectionalLight(MutableQuadViewImpl quad) {
+        CardinalLighting lighting = this.slice.cardinalLighting();
+
+        /*
+         * shader packs do their own lighting on block entities, so we skip ours when one is in use.
+         * the second check is for when iris is reloading shaders, as it says no pack is in use until that's done.
+         * most shaders turn off directional lighting, which iris does by making every face return the same shade as the top(1.0)
+         */
+        if (this.shaderPackInUse || lighting.byFace(Direction.WEST) != lighting.west()) return 1.0F;
+
         Vector3f normal = quad.faceNormal();
 
-        Vector3f light1Direction = this.slice.cardinalLighting() == CardinalLighting.NETHER ? Nether_Light1_Direction : Light1_Direction;
+        Vector3f light1Direction = lighting == CardinalLighting.NETHER ? Nether_Light1_Direction : Light1_Direction;
 
         float light0 = Math.max(0.0F, Light0_Direction.dot(normal));
         float light1 = Math.max(0.0F, light1Direction.dot(normal));

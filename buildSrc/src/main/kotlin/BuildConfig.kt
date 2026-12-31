@@ -21,6 +21,9 @@ object BuildConfig {
     //because of the different artifact naming schemes
     const val SODIUM_VERSION: String = "0.9.4+mc26.4"
 
+    //iris version (only used to compile against its api)
+    const val IRIS_VERSION: String = "1.12.5+26.4.1-fabric"
+
     //BBE mod version (remember to bump!!!)
     const val MOD_VERSION: String = "1.5.2"
 }
