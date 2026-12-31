@@ -26,7 +26,7 @@ Optimize and customize block entity rendering with a more modern approach.
 [[dependencies.betterblockentities]]
 modId = "minecraft"
 type = "required"
-versionRange = "26.4"
+versionRange = "[26.4,26.5)"
 ordering = "NONE"
 side = "CLIENT"
 

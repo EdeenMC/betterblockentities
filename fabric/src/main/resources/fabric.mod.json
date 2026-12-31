@@ -33,7 +33,7 @@
   "accessWidener": "betterblockentities-fabric.accesswidener",
   "depends": {
     "fabricloader": ">=0.16.7",
-    "minecraft": ">=26.4",
+    "minecraft": "~26.4",
     "sodium": ">=0.9.4"
   },
   "breaks": {
