@@ -8,6 +8,7 @@ import betterblockentities.mixin.accessors.RenderSectionAccessor;
 import net.caffeinemc.mods.sodium.client.render.chunk.RenderSection;
 import net.caffeinemc.mods.sodium.client.render.chunk.RenderSectionManager;
 import net.caffeinemc.mods.sodium.client.render.chunk.compile.BuilderTaskOutput;
+import net.caffeinemc.mods.sodium.client.render.chunk.compile.ChunkBuildOutput;
 
 /* mixin */
 import org.spongepowered.asm.mixin.Mixin;
@@ -24,10 +25,15 @@ public class RenderSectionManagerMixin {
             return;
         }
 
+        /* translucency sorts end up here too, but those don't rebuild the mesh */
+        if (!(out instanceof ChunkBuildOutput buildOutput)) {
+            return;
+        }
+
         RenderSection section = out.section;
         RenderSectionAccessor accessor = (RenderSectionAccessor) section;
 
         long key = SectionRebuildCallbacks.keyFromSectionPos(accessor.bbe$getChunkX(), accessor.bbe$getChunkY(), accessor.bbe$getChunkZ());
-        SectionRebuildCallbacks.fireIfWaiting(key);
+        SectionRebuildCallbacks.fireIfWaiting(key, buildOutput.chunkCaptureTime);
     }
 }
